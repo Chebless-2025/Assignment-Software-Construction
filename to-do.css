@@ -1,0 +1,699 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0
+}
+
+/*entire space*/
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/*form*/
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 0 20px;
+}
+
+/*for things inside the container*/
+
+.todo-app {
+    width: 100%;
+    max-width: 400px;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 30px;
+    color: black;
+    border-radius: 20px;
+    box-shadow: 0 0 100px rgba(0, 0, 0, 0.5);
+    border: 3px solid rbga(255, 255, 255, 0.18);
+    backdrop-filter: blur(10px);
+}
+
+.todo-app {
+    font-size: 2rem;
+
+}
+
+.todo-app h2 {
+    color: rgb(62, 62, 203);
+}
+
+.stat-container {
+    padding: 15px 20px;
+    border-radius: 10px;
+    border: 2px solid rgba(0, 0, 0, 0.282);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+
+}
+
+.details {
+    width: 100%;
+}
+
+details h3 {
+    color: rgb(62, 62, 203);
+
+}
+
+
+#progressbar {
+    width: 100%;
+    height: 7px;
+    background: rgba(62, 62, 203, 0.345);
+    border-radius: 20px;
+    position: relative;
+    margin-top: 15px;
+}
+
+
+#progress {
+    width: 50%;
+    height: 100%;
+    background: rgb(62, 62, 203);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+#numbers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    background: rgba(62, 62, 203, 0.609);
+    border: 2px solid rgba(62, 62, 203, 0.583);
+    font-weight: bold;
+    border-radius: 70%;
+    color: #ffff;
+}
+
+/*Where the user inputs the task*/
+.add-task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+
+}
+
+.add-task input {
+    flex: 1;
+    padding: 10px 17px;
+    font-size: 1.1rem;
+    border: none;
+    outline: none;
+    border-radius: 12px;
+    background: rgba(62, 62, 203, 0.098);
+    color: grey;
+}
+
+.add-task input::placeholder {
+    color: rgb(84, 84, 84);
+}
+
+/*the add button*/
+.add-task button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+    padding: 8px;
+    border-radius: 15%;
+    color: aliceblue;
+    font-size: 1.1rem;
+    background-color: rgb(62, 62, 203);
+    border: 1px solid rgba(0, 0, 0, 0.104);
+    cursor: pointer;
+    transition: all 0.5s ease;
+}
+
+.add-task button:hover {
+    transform: scale(1.01);
+    background-color: rgb(26, 26, 126);
+}
+
+
+#task-date {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+
+}
+
+#task.time {
+    align-items: center;
+    display: flex;
+    width: 65%;
+}
+
+.datetime-inputs {
+    display: flex;
+    gap: 0.5rem;
+
+    align-items: center;
+}
+
+.date-input,
+.time-inputs {
+    flex: 1;
+    padding: 0.1rem;
+    border: 1px solid rgb(62, 62, 203);
+
+}
+
+.task-filters {
+    display: flex;
+    gap: 25px;
+
+}
+
+
+.filter-btn {
+    background: none;
+    border: none;
+    font-size: 0.9rem;
+    padding: 0.6rem;
+    border-radius: 20px;
+    font-weight: 500;
+    position: relative;
+    cursor: pointer;
+    transition: o.4s ease;
+}
+
+.filter-btn:hover {
+    background: rgba(62, 62, 203, 0.331);
+}
+
+.filter-btn.active {
+    background: rgba(62, 62, 203, 0.298);
+}
+
+.filter-btn.active::after {
+    content: '';
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50%;
+    height: 2px;
+    background: rgb(62, 62, 203);
+    border-radius: 2px;
+    animation: underflow 0.3s ease-out;
+
+}
+
+
+.task-stats {
+    display: flex;
+    justify-content: center;
+    font-size: 1rem;
+    gap: 280px;
+}
+
+/*list where the tasks show*/
+
+
+.todo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.task-list {
+    width: 100%;
+    position: relative;
+    min-height: 100px;
+    gap: 1rem;
+}
+
+
+.task {
+
+    display: flex;
+    justify-content: space-between;
+    background: rgba(62, 62, 203, 0.259);
+    padding: 1rem;
+    box-shadow: rgba(62, 62, 203, 0.259);
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    color: rgb(66, 65, 65);
+    position: relative;
+    transition: box-shadow 0.2s ease;
+    will-change: transform, opacity;
+}
+
+
+.task:hover {
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.278);
+    transform: translateX(-3px);
+    box-shadow: 0 8px 15px rgba(62, 62, 203, 0.263);
+
+}
+
+
+.task.completed {
+    border-left-color: rgba(62, 62, 203, 0.182);
+    opacity: 0.5;
+}
+
+.task.completed:hover {
+    opacity: 1;
+}
+
+.task-content {
+    flex: 1;
+    margin: 0 1rem;
+    word-break: break-word;
+    color: rgb(122, 122, 122);
+
+}
+
+.task.completed .task-content {
+    text-decoration: line-through;
+    color: rgba(62, 62, 203, 0.293);
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.task-btn {
+
+    border: none;
+    font-size: 1rem;
+    transition: var(--transition);
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgb(62, 62, 203);
+    cursor: pointer;
+
+}
+
+.task-btn:hover {
+    transform: scale(1.1);
+}
+
+
+.complete-btn {
+    background: rgb(83, 83, 230);
+    color: #ffff;
+}
+
+.complete-btn:hover {
+    background: rgb(62, 62, 203);
+    color: #ffff;
+}
+
+.delete-btn {
+    background: red;
+}
+
+.delete-btn:hover {
+    background: rgb(165, 7, 7);
+    color: #ffff;
+}
+
+.priority-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+    position: relative;
+}
+
+.priority-high {
+    background-color: red;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.305);
+    animation: pulse 2s infinite ease-in-out;
+}
+
+
+.priority-medium {
+    background-color: yellow;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.305);
+    animation: pulse 2s infinite ease-in-out;
+}
+
+
+.priority-low {
+    background-color: rgb(21, 94, 21);
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.305);
+    animation: pulse 2s infinite ease-in-out;
+}
+
+
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: grey;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.5s forwards duration timing-function delay iteration-count direction fill-mode;
+
+}
+
+.empty-state {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: rgb(71, 70, 70);
+    opacity: 0.7;
+    animation: bounce 2s infinite;
+}
+
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.checkbox-container {
+    display: block;
+    position: relative;
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    height: 0;
+    width: 0;
+}
+
+
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 22px;
+    width: 22px;
+    background-color: rgb(62, 62, 203);
+    border-radius: 5px;
+    transition: var(--transition);
+    border: 1px solid rgb(62, 62, 203);
+}
+
+.checkbox-container:hover .checkmark {
+    background-color: var(--checkbox-hover);
+    transform: scale(1.1);
+}
+
+.checkbox-container input:checked~.checkmark {
+    background-color: rgb(62, 62, 203);
+    border-color: rgb(35, 35, 132);
+}
+
+.checkmark::after {
+    content: --;
+    position: absolute;
+    display: none;
+}
+
+.checkbox-container input:checked~.checkmark::after {
+    display: block;
+    animation: checkmarkDraw 0.3s forwards;
+}
+
+@keyframes checkmarkDraw {
+    from {
+        width: 0;
+        height: 10px;
+        border-width: 0;
+    }
+
+    to {
+        width: 5px;
+        height: 10px;
+        border: 0 2px 2px 0;
+    }
+}
+
+
+.checkbox-container .checkmark::after {
+    left: 7px;
+    top: 3px;
+    width: 3px;
+    height: 10px;
+    border: solid rgb(129, 129, 228);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+
+.priority-selector-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+
+}
+
+.priority-selector {
+    display: flex;
+    background: rgba(62, 62, 203, 0.304);
+    padding: 0.5rem;
+    border-radius: 50px;
+    box-shadow: var(--shadow);
+    align-items: center;
+    transition: var(--transition);
+    border: 1px solid var(--card-border);
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+
+.priority-selector::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg,
+            rbga(var(--primary-rbg), 0.1) 0%,
+            rbga(var(--secondary-rbg), 0.05) 50%,
+            rbga(var(--primary-rbg), 0.1) 100%);
+    z-index: 0;
+    opacity: 0.5;
+}
+
+.priority-label {
+    font-size: 1.1rem;
+    color: var(text-muted);
+    margin: 0 0.8rem;
+    white-space: nowrap;
+    position: relative;
+    z-index: 1;
+}
+
+.priority-options {
+    display: flex;
+    gap: 0.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.priority-option {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    display: flex;
+}
+
+.priority-option::before {
+    content: attr(data-priority);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-light);
+    background: var(--card-bg);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    opacity: 0;
+    transition: var(--transition);
+    white-space: nowrap;
+    box-shadow: 0 2px 5px rgb(62, 62, 203);
+    border: 1px solid var(--card-border)
+}
+
+.priority-option::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.priority-options:hover::before {
+    opacity: 1;
+    transform: translateX(-50%), translateY(-5px);
+}
+
+.priority-option[data-priority="High"]::after {
+    background: rgb(217, 6, 6);
+    box-shadow: 0 0 2px rgb(66, 65, 65);
+}
+
+
+.priority-option[data-priority="Medium"]::after {
+    background: rgb(243, 243, 12);
+    box-shadow: 0 0 2px rgb(66, 65, 65);
+}
+
+
+.priority-option[data-priority="Low"]::after {
+    background: rgb(6, 227, 6);
+    box-shadow: 0 0 2px rgb(66, 65, 65);
+}
+
+.priority-option.selected {
+    border-color: black;
+    transform: scale(1.05);
+}
+
+.priority-option.selected::after {
+    transform: scale(1.2);
+    animation: pulse 1.5s infinite;
+}
+
+.priority-option.selected[data-priority="High"] {
+    background: rgb(138, 138, 138);
+}
+
+.priority-option.selected[data-priority="Medium"] {
+    background: rgb(131, 131, 131);
+}
+
+.priority-option.selected[data-priority="Low"] {
+    background: rgb(131, 131, 131);
+}
+
+.priority-slider {
+    position: absolute;
+    top: 12px;
+    left: 8px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(128, 128, 128, 0);
+    z-index: 0;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    transition: translateX(0);
+}
+
+.task-meta {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin: 0.3rem;
+}
+
+.task-date {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    width: 100%;
+}
+
+.task-date i {
+    font-size: 0.6rem;
+}
+
+.datetime-inputs {
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    gap: 0.5rem;
+    margin-top: -0.5rem;
+    width: 100%;
+}
+
+.date-input, .time-inputs {
+    padding: 0.5rem;
+    border: 1px solid var(--card-border);
+    background: var(--input-bg);
+    color: var(--text-light);
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 0.8rem;
+    transition: var(--transition);
+    width: 100%;
+}
+
+.date-input:focus, .time-input:focus{
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(var(--primary-rbg), 0.2);
+}
+
+.task-enter {
+    animation: taskEnter 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+
+@keyframes taskEnter{
+    0% {
+        transform: translateY(-20px) scale(0.95);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(0) scale(0.95);
+        opacity: 1;
+
+        
+    }
+}
+
+.task-exit {
+    animation: taskExit 0.4s cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards;
+}
+
+@keyframes taskExit{
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(20px) scale(0.95);
+        opacity: 0;
+    }
+}
+
+
+
+
